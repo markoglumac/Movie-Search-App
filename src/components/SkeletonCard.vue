@@ -1,46 +1,42 @@
 <template>
   <div class="skeleton-card" aria-hidden="true">
-    <div class="skeleton-poster"></div>
-    <div class="skeleton-meta"></div>
-    <div class="skeleton-title"></div>
+    <div class="block poster"></div>
+    <div class="block title"></div>
+    <div class="block meta"></div>
   </div>
 </template>
 
 <style scoped lang="scss">
-@keyframes flicker {
-  0%,
-  100% {
-    opacity: 0.55;
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
   }
-  50% {
-    opacity: 1;
+  to {
+    background-position: -100% 0;
   }
 }
 
-%skeleton-base {
-  background: $bg-secondary;
-  animation: flicker 1.6s ease-in-out infinite;
+.block {
+  border-radius: $radius-sm;
+  background: linear-gradient(90deg, $bg-secondary 0%, $bg-elevated 50%, $bg-secondary 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
 }
 
-.skeleton-poster {
-  @extend %skeleton-base;
-  width: 100%;
-  aspect-ratio: 2/3;
-  outline: 1px solid $border;
-  outline-offset: -1px;
+.poster {
+  aspect-ratio: 2 / 3;
+  border-radius: $radius-md;
 }
 
-.skeleton-meta {
-  @extend %skeleton-base;
-  height: 10px;
-  width: 45%;
-  margin-top: 12px;
-}
-
-.skeleton-title {
-  @extend %skeleton-base;
-  height: 16px;
+.title {
+  height: 14px;
   width: 80%;
+  margin-top: 14px;
+}
+
+.meta {
+  height: 12px;
+  width: 40%;
   margin-top: 8px;
 }
 </style>

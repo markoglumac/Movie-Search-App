@@ -1,212 +1,188 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 import type { Movie } from '@/services/tmdb'
 import { getPosterUrl } from '@/services/tmdb'
 import { useFavoritesStore } from '@/stores/favorites'
-import { useRouter } from 'vue-router'
+import AppIcon from './AppIcon.vue'
 
-const props = defineProps<{ movie: Movie; index?: number }>()
+const props = defineProps<{ movie: Movie }>()
 
-const router = useRouter()
 const favoritesStore = useFavoritesStore()
 
 const isFavorite = computed(() => favoritesStore.isFavorite(props.movie.id))
-
-const year = computed(() => props.movie.release_date?.slice(0, 4) || '—')
+const year = computed(() => props.movie.release_date?.slice(0, 4) || null)
 const rating = computed(() =>
-  props.movie.vote_average ? props.movie.vote_average.toFixed(1) : '–',
+  props.movie.vote_average ? props.movie.vote_average.toFixed(1) : null,
 )
-const number = computed(() =>
-  props.index !== undefined ? String(props.index + 1).padStart(2, '0') : null,
-)
-
-function goToDetail() {
-  router.push(`/movie/${props.movie.id}`)
-}
-
-function toggleFavorite(e: MouseEvent) {
-  e.stopPropagation() // prevent triggering goToDetail()
-  favoritesStore.toggleFavorite(props.movie)
-}
 </script>
 
 <template>
-  <article
-    class="movie-card"
-    role="link"
-    tabindex="0"
-    @click="goToDetail"
-    @keydown.enter="goToDetail"
-  >
-    <div class="poster-wrapper">
-      <img
-        v-if="movie.poster_path"
-        :src="getPosterUrl(movie.poster_path)"
-        :alt="movie.title"
-        class="poster"
-        loading="lazy"
-      />
-      <div v-else class="poster poster-empty">
-        <span>{{ movie.title }}</span>
-      </div>
-      <button
-        class="favorite-btn"
-        :class="{ active: isFavorite }"
-        @click="toggleFavorite"
-        :aria-label="isFavorite ? 'Remove from favorites' : 'Add to favorites'"
-        :aria-pressed="isFavorite"
-      >
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <path d="M6 3h12v18l-6-4.5L6 21z" />
-        </svg>
-      </button>
-    </div>
-    <div class="info">
-      <div class="meta">
-        <span v-if="number" class="number">{{ number }}</span>
-        <span>{{ year }}</span>
-        <span class="rating">{{ rating }}</span>
+  <article class="movie-card">
+    <RouterLink :to="`/movie/${movie.id}`" class="card-link">
+      <div class="poster-frame">
+        <img
+          v-if="movie.poster_path"
+          :src="getPosterUrl(movie.poster_path)"
+          alt=""
+          class="poster"
+          loading="lazy"
+          decoding="async"
+        />
+        <div v-else class="poster-empty">
+          <AppIcon name="film" :size="24" />
+        </div>
       </div>
       <h3 class="title">{{ movie.title }}</h3>
-    </div>
+      <p class="meta">
+        <span v-if="year">{{ year }}</span>
+        <span v-if="rating" class="rating" :aria-label="`Rated ${rating} out of 10`">
+          <AppIcon name="star" :size="12" filled />
+          {{ rating }}
+        </span>
+      </p>
+    </RouterLink>
+
+    <button
+      type="button"
+      class="favorite-btn"
+      :class="{ active: isFavorite }"
+      :aria-label="isFavorite ? `Remove ${movie.title} from favorites` : `Save ${movie.title}`"
+      :aria-pressed="isFavorite"
+      @click="favoritesStore.toggleFavorite(movie)"
+    >
+      <AppIcon name="bookmark" :size="16" :filled="isFavorite" />
+    </button>
   </article>
 </template>
 
 <style scoped lang="scss">
 .movie-card {
-  cursor: pointer;
-  outline: none;
+  position: relative;
+}
 
-  &:hover,
+.card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: $radius-md;
+
   &:focus-visible {
-    .poster {
-      filter: none;
-      outline-color: $accent;
-    }
-
-    .title {
-      color: $accent;
-    }
-  }
-
-  &:focus-visible .poster {
-    outline-width: 2px;
+    outline-offset: 4px;
   }
 }
 
-.poster-wrapper {
+.poster-frame {
   position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: $radius-md;
+  background: $bg-secondary;
+
+  // hairline ring sits above the image so dark posters keep an edge
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px $border;
+    pointer-events: none;
+  }
 }
 
 .poster {
   width: 100%;
-  aspect-ratio: 2/3;
+  height: 100%;
   object-fit: cover;
-  background: $bg-secondary;
-  outline: 1px solid $border;
-  outline-offset: -1px;
-  filter: saturate(0.85) contrast(1.02);
-  transition:
-    filter 0.25s,
-    outline-color 0.15s;
+  transition: transform 400ms $ease-out;
+
+  .card-link:hover & {
+    transform: scale(1.03);
+  }
 }
 
 .poster-empty {
-  display: flex;
-  align-items: flex-end;
-  padding: 14px;
-  font-family: $font-display;
-  font-style: italic;
-  font-size: $font-size-xl;
-  line-height: 1.15;
+  display: grid;
+  place-items: center;
+  height: 100%;
   color: $text-muted;
-  background:
-    repeating-linear-gradient(-45deg, transparent 0 10px, rgba($text-primary, 0.025) 10px 11px),
-    $bg-secondary;
-}
-
-.favorite-btn {
-  position: absolute;
-  top: 0;
-  right: 10px;
-  width: 30px;
-  height: 38px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 8px;
-  border: none;
-  border-radius: 0 0 $radius-sm $radius-sm;
-  background: rgba($bg-primary, 0.85);
-  cursor: pointer;
-  opacity: 0;
-  transition:
-    opacity 0.15s,
-    background 0.15s;
-
-  svg {
-    fill: none;
-    stroke: $text-primary;
-    stroke-width: 1.6;
-  }
-
-  .movie-card:hover &,
-  .movie-card:focus-within &,
-  &.active {
-    opacity: 1;
-  }
-
-  &.active {
-    background: $accent;
-
-    svg {
-      fill: $bg-primary;
-      stroke: $bg-primary;
-    }
-  }
-
-  // touch screens have no hover
-  @media (hover: none) {
-    opacity: 1;
-  }
-}
-
-.info {
-  padding-top: 10px;
-}
-
-.meta {
-  @include label;
-  display: flex;
-  gap: 10px;
-  color: $text-muted;
-  margin-bottom: 4px;
-
-  .number {
-    color: $accent;
-  }
-
-  .rating {
-    margin-left: auto;
-    color: $text-secondary;
-  }
 }
 
 .title {
-  font-family: $font-display;
-  font-size: 17px;
+  margin-top: 12px;
+  font-size: $font-size-md;
   font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.35;
   color: $text-primary;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  transition: color 0.15s;
+}
 
-  @include screenSize480 {
-    font-size: 15px;
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+  font-size: $font-size-sm;
+  color: $text-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: $text-secondary;
+
+  svg {
+    color: $accent;
+  }
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: $radius-full;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition:
+    opacity $duration-base $ease-out,
+    transform $duration-base $ease-out,
+    background-color $duration-fast;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.75);
+  }
+
+  .movie-card:hover &,
+  &:focus-visible,
+  .card-link:focus-visible + &,
+  &.active {
+    opacity: 1;
+    transform: none;
+  }
+
+  &.active {
+    color: $accent;
+  }
+
+  @media (hover: none) {
+    opacity: 1;
+    transform: none;
   }
 }
 </style>

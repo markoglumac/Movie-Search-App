@@ -6,6 +6,7 @@
 
 html {
   background: $bg-primary;
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -14,29 +15,27 @@ body {
   min-height: 100vh;
   background: $bg-primary;
   color: $text-primary;
-  font-family: $font-display;
+  font-family: $font-sans;
   font-size: $font-size-lg;
   line-height: 1.5;
+  font-feature-settings: 'ss01', 'cv11';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  // faint film grain
-  &::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
 }
 
 h1,
 h2,
 h3,
-p {
+p,
+ul,
+dl,
+dd {
   margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
 }
 
 a {
@@ -49,19 +48,19 @@ input {
   color: inherit;
 }
 
-img {
+img,
+svg {
   display: block;
   max-width: 100%;
 }
 
 ::selection {
-  background: $accent;
-  color: $bg-primary;
+  background: rgba($text-primary, 0.2);
 }
 
 :focus-visible {
-  outline: 2px solid $accent;
-  outline-offset: 3px;
+  outline: 2px solid $text-primary;
+  outline-offset: 2px;
 }
 
 #app {
@@ -72,5 +71,16 @@ img {
   > main {
     flex: 1;
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

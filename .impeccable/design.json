@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "title": "Design System: Movie Search",
+  "extensions": {
+    "colorMeta": {
+      "marquee-gold": {
+        "role": "primary",
+        "displayName": "Marquee Gold",
+        "canonical": "#f2b84b",
+        "tonalRamp": [
+          "#3a2a0c",
+          "#5c4314",
+          "#7f5d1c",
+          "#a57a25",
+          "#cc9832",
+          "#f2b84b",
+          "#f7d08a",
+          "#fbe8c4"
+        ]
+      },
+      "house-black": {
+        "role": "neutral",
+        "displayName": "House Black",
+        "canonical": "#0b0b0c",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#141416",
+          "#1c1c1f",
+          "#232327",
+          "#3a3a40",
+          "#5c5c64",
+          "#8a8a93",
+          "#c4c4ca"
+        ]
+      },
+      "aisle": {
+        "role": "neutral",
+        "displayName": "Aisle",
+        "canonical": "#141416",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#141416",
+          "#1c1c1f",
+          "#232327",
+          "#3a3a40",
+          "#5c5c64",
+          "#8a8a93",
+          "#c4c4ca"
+        ]
+      },
+      "seat-row": {
+        "role": "neutral",
+        "displayName": "Seat Row",
+        "canonical": "#1c1c1f",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#141416",
+          "#1c1c1f",
+          "#232327",
+          "#3a3a40",
+          "#5c5c64",
+          "#8a8a93",
+          "#c4c4ca"
+        ]
+      },
+      "seat-row-hover": {
+        "role": "neutral",
+        "displayName": "Seat Row Hover",
+        "canonical": "#232327",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#141416",
+          "#1c1c1f",
+          "#232327",
+          "#3a3a40",
+          "#5c5c64",
+          "#8a8a93",
+          "#c4c4ca"
+        ]
+      },
+      "screen-white": {
+        "role": "neutral",
+        "displayName": "Screen White",
+        "canonical": "#ededef",
+        "tonalRamp": [
+          "#26262a",
+          "#44444a",
+          "#66666e",
+          "#8a8a93",
+          "#acacb3",
+          "#cdcdd2",
+          "#ededef",
+          "#ffffff"
+        ]
+      },
+      "usher-grey": {
+        "role": "neutral",
+        "displayName": "Usher Grey",
+        "canonical": "#a1a1aa",
+        "tonalRamp": [
+          "#26262a",
+          "#44444a",
+          "#66666e",
+          "#84848d",
+          "#a1a1aa",
+          "#bdbdc4",
+          "#d8d8dd",
+          "#f1f1f3"
+        ]
+      },
+      "exit-sign-grey": {
+        "role": "neutral",
+        "displayName": "Exit Sign Grey",
+        "canonical": "#7f7f88",
+        "tonalRamp": [
+          "#1f1f23",
+          "#38383d",
+          "#525259",
+          "#68686f",
+          "#7f7f88",
+          "#9d9da5",
+          "#c0c0c6",
+          "#e4e4e8"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(255, 255, 255, 0.08)",
+        "tonalRamp": [
+          "rgba(255,255,255,0.04)",
+          "rgba(255,255,255,0.06)",
+          "rgba(255,255,255,0.08)",
+          "rgba(255,255,255,0.10)",
+          "rgba(255,255,255,0.14)",
+          "rgba(255,255,255,0.22)",
+          "rgba(255,255,255,0.40)",
+          "rgba(255,255,255,0.60)"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "rgba(255, 255, 255, 0.14)",
+        "tonalRamp": [
+          "rgba(255,255,255,0.04)",
+          "rgba(255,255,255,0.06)",
+          "rgba(255,255,255,0.08)",
+          "rgba(255,255,255,0.10)",
+          "rgba(255,255,255,0.14)",
+          "rgba(255,255,255,0.22)",
+          "rgba(255,255,255,0.40)",
+          "rgba(255,255,255,0.60)"
+        ]
+      },
+      "error-coral": {
+        "role": "semantic",
+        "displayName": "Error Coral",
+        "canonical": "#f87171",
+        "tonalRamp": [
+          "#3d1414",
+          "#5f1f1f",
+          "#8a2c2c",
+          "#b83c3c",
+          "#e05555",
+          "#f87171",
+          "#fba5a5",
+          "#fdd6d6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Movie title on the detail page only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles: Find a movie, Favorites, Page not found."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings such as Trending this week and Results."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text, ledes, search input."
+      },
+      "body-long": {
+        "displayName": "Body Long",
+        "purpose": "Movie overview paragraph, max 68ch, Usher Grey."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, nav links, card titles. Sentence case."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Metadata with tabular figures: years, ratings, counts, page indicators."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hero-poster",
+        "value": "0 24px 48px -16px rgba(0, 0, 0, 0.7)",
+        "purpose": "Detail-page poster sitting over the backdrop. The only resting shadow."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 4px rgba(255, 255, 255, 0.06)",
+        "purpose": "Focused search field."
+      },
+      {
+        "name": "inset-ring",
+        "value": "inset 0 0 0 1px rgba(255, 255, 255, 0.08)",
+        "purpose": "Hairline edge layered above posters and image placeholders."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Poster hover zoom and overlay reveals."
+      },
+      {
+        "name": "duration-fast",
+        "value": "120ms",
+        "purpose": "Color, background and border changes on controls."
+      },
+      {
+        "name": "duration-base",
+        "value": "200ms",
+        "purpose": "Opacity/transform reveals such as the card save button."
+      },
+      {
+        "name": "poster-zoom",
+        "value": "transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Poster scale to 1.03 on card hover."
+      },
+      {
+        "name": "skeleton-shimmer",
+        "value": "1.4s linear infinite",
+        "purpose": "Grid loading skeletons; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "480px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per view.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/></svg>Save to favorites</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 8px; background: #ededef; color: #0b0b0c; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color 120ms; } .ds-btn-primary:hover { background: #ffffff; } .ds-btn-primary:focus-visible { outline: 2px solid #ededef; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions such as Try again and Go back; also the saved state of Save.",
+      "html": "<button class=\"ds-btn-secondary\">Try again</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: #1c1c1f; color: #ededef; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color 120ms, border-color 120ms; } .ds-btn-secondary:hover { background: #232327; border-color: rgba(255,255,255,0.14); } .ds-btn-secondary:focus-visible { outline: 2px solid #ededef; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-emphasis actions: Back, pagination, Previous/Next.",
+      "html": "<button class=\"ds-btn-ghost\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg>Back</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 12px 0 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #a1a1aa; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color 120ms, color 120ms; } .ds-btn-ghost:hover { background: #1c1c1f; color: #ededef; } .ds-btn-ghost:focus-visible { outline: 2px solid #ededef; outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "The primary search input with icon and / shortcut hint.",
+      "html": "<div class=\"ds-search\"><svg class=\"ds-search-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input class=\"ds-search-input\" type=\"search\" placeholder=\"Search movies\" aria-label=\"Search movies by title\"><kbd class=\"ds-search-hint\">/</kbd></div>",
+      "css": ".ds-search { position: relative; max-width: 560px; } .ds-search-icon { position: absolute; top: 50%; left: 16px; transform: translateY(-50%); color: #7f7f88; pointer-events: none; } .ds-search-input { width: 100%; height: 52px; padding: 0 52px 0 46px; border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; background: #141416; color: #ededef; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 16px; outline: none; box-sizing: border-box; transition: border-color 120ms, box-shadow 120ms, background-color 120ms; -webkit-appearance: none; } .ds-search-input::placeholder { color: #7f7f88; } .ds-search-input:hover { border-color: rgba(255,255,255,0.22); } .ds-search-input:focus { border-color: rgba(255,255,255,0.4); background: #1c1c1f; box-shadow: 0 0 0 4px rgba(255,255,255,0.06); } .ds-search-hint { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,0.14); border-radius: 5px; font-family: inherit; font-size: 12px; color: #7f7f88; pointer-events: none; box-sizing: border-box; } .ds-search-input:focus ~ .ds-search-hint { opacity: 0; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Wordmark plus pill nav links; active route sits on a Seat Row pill.",
+      "html": "<header class=\"ds-topbar\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-brand-mark\" aria-hidden=\"true\"></span>Movie Search</a><nav class=\"ds-nav\"><a class=\"ds-nav-link is-active\" href=\"#\" aria-current=\"page\">Discover</a><a class=\"ds-nav-link\" href=\"#\">Favorites <span class=\"ds-count\">3</span></a></nav></header>",
+      "css": ".ds-topbar { display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 24px; background: rgba(11,11,12,0.8); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: Geist, ui-sans-serif, system-ui, sans-serif; } .ds-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: #ededef; text-decoration: none; } .ds-brand-mark { width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(to bottom, #ededef 0 30%, transparent 30% 40%, #ededef 40% 100%); } .ds-nav { display: flex; gap: 4px; } .ds-nav-link { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #a1a1aa; text-decoration: none; transition: color 120ms, background-color 120ms; } .ds-nav-link:hover { color: #ededef; } .ds-nav-link.is-active { color: #ededef; background: #1c1c1f; } .ds-nav-link:focus-visible { outline: 2px solid #ededef; outline-offset: 2px; } .ds-count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #232327; color: #ededef; font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; box-sizing: border-box; }"
+    },
+    {
+      "name": "Poster Card",
+      "kind": "card",
+      "refersTo": "poster-card",
+      "description": "Signature component: 2:3 poster link with title, meta, and a sibling save button over the corner.",
+      "html": "<article class=\"ds-card\"><a class=\"ds-card-link\" href=\"#\"><div class=\"ds-card-poster\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M7 3v18M17 3v18M3 12h18M3 7.5h4M3 16.5h4M17 7.5h4M17 16.5h4\"/></svg></div><h3 class=\"ds-card-title\">Blade Runner 2049</h3><p class=\"ds-card-meta\"><span>2017</span><span class=\"ds-card-rating\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M11.48 3.5a.56.56 0 0 1 1.04 0l2.13 5.11a.56.56 0 0 0 .47.34l5.52.44c.5.04.7.66.32.99l-4.2 3.6a.56.56 0 0 0-.18.56l1.28 5.38a.56.56 0 0 1-.84.61l-4.73-2.89a.56.56 0 0 0-.58 0l-4.73 2.89a.56.56 0 0 1-.84-.6l1.28-5.39a.56.56 0 0 0-.18-.56l-4.2-3.6a.56.56 0 0 1 .32-.99l5.52-.44a.56.56 0 0 0 .47-.34z\"/></svg>7.6</span></p></a><button class=\"ds-card-save is-active\" aria-label=\"Remove Blade Runner 2049 from favorites\" aria-pressed=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/></svg></button></article>",
+      "css": ".ds-card { position: relative; width: 180px; font-family: Geist, ui-sans-serif, system-ui, sans-serif; } .ds-card-link { display: block; color: inherit; text-decoration: none; border-radius: 8px; } .ds-card-link:focus-visible { outline: 2px solid #ededef; outline-offset: 4px; } .ds-card-poster { position: relative; aspect-ratio: 2 / 3; display: grid; place-items: center; border-radius: 8px; background: #141416; color: #7f7f88; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-card-link:hover .ds-card-poster { transform: scale(1.03); } .ds-card-title { margin: 12px 0 0; font-size: 14px; font-weight: 500; line-height: 1.35; color: #ededef; } .ds-card-meta { display: flex; align-items: center; gap: 10px; margin: 2px 0 0; font-size: 13px; color: #7f7f88; font-variant-numeric: tabular-nums; } .ds-card-rating { display: inline-flex; align-items: center; gap: 4px; color: #a1a1aa; } .ds-card-rating svg { color: #f2b84b; } .ds-card-save { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: none; border-radius: 999px; background: rgba(0,0,0,0.55); backdrop-filter: blur(8px); color: #ffffff; cursor: pointer; transition: opacity 200ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 120ms; } .ds-card-save:hover { background: rgba(0,0,0,0.75); } .ds-card-save.is-active { color: #f2b84b; } .ds-card-save:focus-visible { outline: 2px solid #ededef; outline-offset: 2px; }"
+    },
+    {
+      "name": "Error Callout",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Inline failure state with plain copy and an optional retry.",
+      "html": "<div class=\"ds-error\" role=\"alert\"><p class=\"ds-error-title\">Couldn’t load movies</p><p class=\"ds-error-text\">Network error — check your connection.</p><button class=\"ds-error-retry\">Try again</button></div>",
+      "css": ".ds-error { max-width: 560px; padding: 24px; border: 1px solid rgba(248,113,113,0.25); border-radius: 12px; background: rgba(248,113,113,0.06); font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #ededef; } .ds-error-title { margin: 0; font-weight: 500; } .ds-error-text { margin: 2px 0 0; font-size: 14px; color: #a1a1aa; } .ds-error-retry { margin-top: 16px; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: #1c1c1f; color: #ededef; font: 500 14px/1 Geist, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 120ms, border-color 120ms; } .ds-error-retry:hover { background: #232327; border-color: rgba(255,255,255,0.14); } .ds-error-retry:focus-visible { outline: 2px solid #ededef; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dark Auditorium",
+    "overview": "The house lights are down. The room is near-black, neutral and quiet, and the only bright, saturated thing in view is the screen: the TMDB posters and backdrops. Everything the interface draws itself (surfaces, borders, text, controls) is a shade of grey, so whatever color the user sees comes from the films. The UI is the room, not the show.\n\nThe interface is refined and restrained. Corners are soft, surfaces are separated by small steps in tone and hairline borders rather than shadows, and state changes are quick and slight. Hierarchy comes from type weight and size in a single family (Geist), not from color or ornament. Copy is plain and functional, set in sentence case.\n\nThis system replaced a faux-editorial look (serif display type, uppercase monospace labels, film grain, numbered lists, themed puns) and explicitly rejects it. It also rejects streaming-service clones and glassmorphism or gradient styling.",
+    "keyCharacteristics": [
+      "Near-black neutral canvas; posters provide all the saturated color.",
+      "One sans-serif family; hierarchy through weight, size and tight tracking on headings.",
+      "Flat surfaces in tonal steps with hairline borders; one shadow, on the detail poster.",
+      "Soft 6–12px corners; circular only for icon overlays and badges.",
+      "A single warm accent, Marquee Gold, used only for ratings and saved states.",
+      "Quick, small motion (120–200ms) that respects reduced-motion settings."
+    ],
+    "rules": [
+      {
+        "name": "The Screen Is the Only Light Rule",
+        "body": "All saturated color on a page comes from TMDB imagery. If a new element needs color to be understood, rethink its hierarchy before reaching for a new hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold Means Rated or Saved Rule",
+        "body": "Marquee Gold appears only on rating stars and saved states. Using it for anything else dilutes both meanings.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Costume Type Rule",
+        "body": "No serif display faces, monospace labels, uppercase tracking or italics used for mood. One family, with hierarchy from weight and size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Any number that can change or sit in a column (ratings, years, page numbers, counts) uses tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat by Default Rule",
+        "body": "Surfaces carry no shadow at rest. A new shadow needs a reason as strong as the detail poster's: an object sitting over imagery.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Inset Ring Rule",
+        "body": "Images and image placeholders get a 1px inset ring in Hairline, layered above the image, so dark posters keep their edge on the dark canvas.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do let posters and backdrops carry the color. Keep every UI surface on the House Black → Seat Row Hover scale.",
+      "Do keep Marquee Gold for rating stars and saved states only.",
+      "Do use one Primary button per view, with Secondary or Ghost for everything else.",
+      "Do use tabular figures for ratings, years, counts and page numbers.",
+      "Do give every image a 1px Hairline inset ring and a 2:3 frame (posters) that reserves its space before load.",
+      "Do keep transitions between 120 and 200ms on color, opacity and transform only, and honor prefers-reduced-motion.",
+      "Do keep a visible 2px Screen White focus outline on every interactive element.",
+      "Do write sentence-case, plain copy (\"No favorites yet\", \"Couldn’t load movies\")."
+    ],
+    "donts": [
+      "Don't bring back the faux-editorial look: no serif display type, uppercase monospace labels, letter-spaced kickers, film grain, \"01/02\" numbering, drop caps or themed puns like \"Threading the projector…\".",
+      "Don't build a streaming-service clone: no signature brand red, autoplaying carousels or full-viewport hero banners.",
+      "Don't recolor, resize above the app's wordmark, or otherwise alter the TMDB logo in the footer. It is a third-party brand mark (12px tall, 85% opacity at rest) and its built-in gradient is the one allowed exception to the next rule.",
+      "Don't use glassmorphism or gradient styling: no frosted cards, neon gradients or glow effects. Backdrop blur is allowed only where it keeps controls readable over moving content or imagery (the sticky top bar, the save button over posters).",
+      "Don't add shadows to cards, buttons or inputs at rest.",
+      "Don't use text darker than Exit Sign Grey on House Black.",
+      "Don't nest interactive elements (a button inside a clickable card).",
+      "Don't use emoji or Unicode symbols (→ ✓ +) as icons. Use the inline stroke icon set (24px grid, 2px stroke, round caps)."
+    ]
+  }
+}

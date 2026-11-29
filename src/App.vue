@@ -6,81 +6,129 @@ const favoritesStore = useFavoritesStore()
 </script>
 
 <template>
-  <header class="masthead">
-    <div class="masthead-inner">
-      <RouterLink to="/" class="brand">Movie<em>Search</em></RouterLink>
-      <nav class="nav">
-        <RouterLink to="/" class="nav-link">Index</RouterLink>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <RouterLink to="/" class="brand" aria-label="Movie Search home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Movie Search
+      </RouterLink>
+      <nav class="nav" aria-label="Primary">
+        <RouterLink to="/" class="nav-link">Discover</RouterLink>
         <RouterLink to="/favorites" class="nav-link">
-          Favorites <span class="count">{{ String(favoritesStore.count).padStart(2, '0') }}</span>
+          Favorites
+          <span v-if="favoritesStore.count" class="count">{{ favoritesStore.count }}</span>
         </RouterLink>
       </nav>
     </div>
   </header>
-  <RouterView />
+
+  <RouterView id="main" />
+
   <footer class="footer">
     <div class="footer-inner">
-      <span>Data from TMDB</span>
-      <span>Marko Glumac</span>
+      <div class="attribution">
+        <a
+          href="https://www.themoviedb.org"
+          target="_blank"
+          rel="noopener"
+          class="tmdb-link"
+          aria-label="The Movie Database (TMDB), opens in a new tab"
+        >
+          <img src="/tmdb-logo.svg" alt="" width="92" height="12" class="tmdb-logo" />
+        </a>
+        <p>
+          This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise
+          approved by TMDB.
+        </p>
+      </div>
+      <p class="credit">Built by Marko Glumac</p>
     </div>
   </footer>
 </template>
 
 <style scoped lang="scss">
-.masthead {
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: $radius-sm;
+  background: $text-primary;
+  color: $bg-primary;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+.topbar {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: rgba($bg-primary, 0.92);
-  backdrop-filter: blur(6px);
+  z-index: 20;
+  background: rgba($bg-primary, 0.8);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid $border;
 }
 
-.masthead-inner {
+.topbar-inner {
   @include container;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
-  padding-top: 18px;
-  padding-bottom: 14px;
+  height: 60px;
 }
 
 .brand {
-  font-family: $font-display;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
   color: $text-primary;
+  border-radius: $radius-sm;
+}
 
-  em {
-    font-weight: 400;
-    color: $accent;
-  }
-
-  @include screenSize480 {
-    font-size: 22px;
-  }
+// A tiny "frame" glyph: two stacked bars, reads as a film frame without being literal
+.brand-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to bottom,
+    $text-primary 0 30%,
+    transparent 30% 40%,
+    $text-primary 40% 100%
+  );
 }
 
 .nav {
   display: flex;
-  gap: 28px;
-
-  @include screenSize480 {
-    gap: 16px;
-  }
+  gap: 4px;
 }
 
 .nav-link {
-  @include label;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: $radius-md;
+  font-size: $font-size-md;
+  font-weight: 500;
   color: $text-secondary;
   text-decoration: none;
-  padding-bottom: 4px;
-  border-bottom: 1px solid transparent;
   transition:
-    color 0.15s,
-    border-color 0.15s;
+    color $duration-fast,
+    background-color $duration-fast;
 
   &:hover {
     color: $text-primary;
@@ -88,26 +136,71 @@ const favoritesStore = useFavoritesStore()
 
   &.router-link-exact-active {
     color: $text-primary;
-    border-bottom-color: $accent;
-  }
-
-  .count {
-    color: $accent;
+    background: $bg-elevated;
   }
 }
 
+.count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: $radius-full;
+  background: $bg-hover;
+  color: $text-primary;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .footer {
+  margin-top: 96px;
   border-top: 1px solid $border;
-  margin-top: 64px;
 }
 
 .footer-inner {
   @include container;
-  @include label;
   display: flex;
   justify-content: space-between;
-  padding-top: 20px;
-  padding-bottom: 28px;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 24px;
+  padding-bottom: 32px;
+  font-size: $font-size-sm;
   color: $text-muted;
+
+  @include screenSize768 {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 60ch;
+}
+
+.tmdb-link {
+  align-self: flex-start;
+  border-radius: 2px;
+  opacity: 0.85;
+  transition: opacity $duration-fast;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+// TMDB's brand mark is used unmodified, per their logo guidelines
+.tmdb-logo {
+  height: 12px;
+  width: auto;
+}
+
+.credit {
+  flex-shrink: 0;
 }
 </style>

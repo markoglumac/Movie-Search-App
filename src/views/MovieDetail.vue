@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { getPosterUrl, getBackdropUrl } from '@/services/tmdb'
 import { useFavoritesStore } from '@/stores/favorites'
 import { useMovieDetail } from '@/composables/useMovieDetail'
+import AppIcon from '@/components/AppIcon.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -12,87 +13,143 @@ const favoritesStore = useFavoritesStore()
 const { movie, isLoading, error } = useMovieDetail(Number(route.params.id))
 
 const isFavorite = computed(() => (movie.value ? favoritesStore.isFavorite(movie.value.id) : false))
-
 const backdrop = computed(() => getBackdropUrl(movie.value?.backdrop_path ?? null))
+const year = computed(() => movie.value?.release_date?.slice(0, 4) || null)
 
-const year = computed(() => movie.value?.release_date?.slice(0, 4) || '—')
+const releaseDate = computed(() => {
+  const d = movie.value?.release_date
+  if (!d) return null
+  // parse as local midnight; a bare YYYY-MM-DD is treated as UTC and can shift a day
+  return new Date(`${d}T00:00:00`).toLocaleDateString(undefined, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+})
 
 const runtime = computed(() => {
   const mins = movie.value?.runtime
   if (!mins) return null
   const h = Math.floor(mins / 60)
   const m = mins % 60
-  return h ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m`
+  return h ? `${h}h ${m}m` : `${m}m`
 })
 
 const rating = computed(() =>
-  movie.value?.vote_average ? movie.value.vote_average.toFixed(1) : '–',
+  movie.value?.vote_average ? movie.value.vote_average.toFixed(1) : null,
 )
+
+// history.back() leaves the site if the user landed here directly
+function goBack() {
+  if (window.history.state?.back) router.back()
+  else router.push('/')
+}
 </script>
 
 <template>
   <main class="detail-page">
-    <div
-      v-if="backdrop"
-      class="backdrop"
-      :style="{ backgroundImage: `url(${backdrop})` }"
-      aria-hidden="true"
-    ></div>
+    <div v-if="backdrop" class="backdrop" aria-hidden="true">
+      <img :src="backdrop" alt="" />
+    </div>
 
     <div class="detail-inner">
-      <button class="back-btn" @click="router.back()">← Back</button>
+      <button type="button" class="back-btn" @click="goBack">
+        <AppIcon name="chevron-left" />
+        Back
+      </button>
 
-      <p v-if="isLoading" class="status">Threading the projector…</p>
-      <p v-else-if="error" class="status error">{{ error }}</p>
+      <div v-if="isLoading" class="detail" aria-busy="true" aria-label="Loading movie">
+        <div class="sk sk-poster"></div>
+        <div>
+          <div class="sk sk-line" style="width: 20%"></div>
+          <div class="sk sk-title"></div>
+          <div class="sk sk-line" style="width: 40%"></div>
+          <div class="sk sk-line" style="width: 90%; margin-top: 40px"></div>
+          <div class="sk sk-line" style="width: 85%"></div>
+          <div class="sk sk-line" style="width: 60%"></div>
+        </div>
+      </div>
+
+      <div v-else-if="error" class="error" role="alert">
+        <p class="error-title">Couldn’t load this movie</p>
+        <p class="error-text">{{ error }}</p>
+      </div>
 
       <article v-else-if="movie" class="detail">
         <div class="poster-col">
-          <img
-            v-if="movie.poster_path"
-            :src="getPosterUrl(movie.poster_path)"
-            :alt="movie.title"
-            class="poster"
-          />
-          <div v-else class="poster poster-empty">No poster</div>
-          <button
-            class="favorite-btn"
-            :class="{ active: isFavorite }"
-            @click="favoritesStore.toggleFavorite(movie!)"
-            :aria-pressed="isFavorite"
-          >
-            {{ isFavorite ? '✓ Saved to favorites' : '+ Add to favorites' }}
-          </button>
+          <div class="poster-frame">
+            <img
+              v-if="movie.poster_path"
+              :src="getPosterUrl(movie.poster_path)"
+              :alt="`Poster for ${movie.title}`"
+              class="poster"
+            />
+            <div v-else class="poster-empty">
+              <AppIcon name="film" :size="32" />
+            </div>
+          </div>
         </div>
 
         <div class="info-col">
-          <p class="kicker">{{ year }}<template v-if="runtime"> · {{ runtime }}</template></p>
+          <p class="eyebrow">
+            <span v-if="year">{{ year }}</span>
+            <span v-if="runtime">{{ runtime }}</span>
+            <span v-if="movie.genres.length">{{
+              movie.genres
+                .slice(0, 3)
+                .map((g) => g.name)
+                .join(', ')
+            }}</span>
+          </p>
+
           <h1 class="title">{{ movie.title }}</h1>
           <p v-if="movie.tagline" class="tagline">{{ movie.tagline }}</p>
 
-          <dl class="facts">
-            <div>
-              <dt>Rating</dt>
-              <dd><span class="big">{{ rating }}</span> / 10</dd>
-            </div>
-            <div>
-              <dt>Released</dt>
-              <dd>{{ movie.release_date || '—' }}</dd>
-            </div>
-            <div v-if="runtime">
-              <dt>Runtime</dt>
-              <dd>{{ runtime }}</dd>
-            </div>
-            <div>
-              <dt>Status</dt>
-              <dd>{{ movie.status }}</dd>
-            </div>
-          </dl>
+          <div class="actions">
+            <button
+              type="button"
+              class="save-btn"
+              :class="{ active: isFavorite }"
+              :aria-pressed="isFavorite"
+              @click="favoritesStore.toggleFavorite(movie!)"
+            >
+              <AppIcon name="bookmark" :filled="isFavorite" />
+              {{ isFavorite ? 'Saved' : 'Save to favorites' }}
+            </button>
 
-          <ul v-if="movie.genres.length" class="genres">
-            <li v-for="genre in movie.genres" :key="genre.id">{{ genre.name }}</li>
-          </ul>
+            <p v-if="rating" class="score" :aria-label="`Rated ${rating} out of 10`">
+              <AppIcon name="star" :size="18" filled />
+              <strong>{{ rating }}</strong>
+              <span>/ 10</span>
+            </p>
+          </div>
 
-          <p v-if="movie.overview" class="overview">{{ movie.overview }}</p>
+          <section v-if="movie.overview" class="block">
+            <h2 class="block-title">Overview</h2>
+            <p class="overview">{{ movie.overview }}</p>
+          </section>
+
+          <section class="block">
+            <h2 class="block-title">Details</h2>
+            <dl class="facts">
+              <div>
+                <dt>Released</dt>
+                <dd>{{ releaseDate ?? 'Unknown' }}</dd>
+              </div>
+              <div v-if="runtime">
+                <dt>Runtime</dt>
+                <dd>{{ runtime }}</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>{{ movie.status }}</dd>
+              </div>
+              <div v-if="movie.genres.length">
+                <dt>Genres</dt>
+                <dd>{{ movie.genres.map((g) => g.name).join(', ') }}</dd>
+              </div>
+            </dl>
+          </section>
         </div>
       </article>
     </div>
@@ -102,214 +159,293 @@ const rating = computed(() =>
 <style scoped lang="scss">
 .detail-page {
   position: relative;
+  isolation: isolate;
 }
 
 .backdrop {
   position: absolute;
   inset: 0 0 auto;
-  height: 520px;
-  background-size: cover;
-  background-position: center 20%;
-  opacity: 0.22;
-  filter: grayscale(0.6);
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
-  pointer-events: none;
+  z-index: -1;
+  height: 560px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    opacity: 0.35;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba($bg-primary, 0.3) 0%, $bg-primary 100%),
+      linear-gradient(to right, rgba($bg-primary, 0.6) 0%, transparent 60%);
+  }
+
+  @include screenSize768 {
+    height: 360px;
+  }
 }
 
 .detail-inner {
   @include container;
-  position: relative;
-  padding-top: 32px;
+  padding-top: 24px;
 }
 
 .back-btn {
-  @include label;
-  background: none;
-  border: none;
-  padding: 0;
-  color: $text-secondary;
-  cursor: pointer;
-  margin-bottom: 48px;
-  transition: color 0.15s;
-
-  &:hover {
-    color: $accent;
-  }
+  @include button-ghost;
+  height: 36px;
+  margin-left: -12px;
+  padding: 0 12px 0 8px;
+  gap: 4px;
+  margin-bottom: 40px;
 
   @include screenSize480 {
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
 }
 
 .detail {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 280px minmax(0, 1fr);
   gap: 56px;
   align-items: start;
 
+  @include screenSize1024 {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 40px;
+  }
+
   @include screenSize768 {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 28px;
   }
 }
 
 .poster-col {
   @include screenSize768 {
-    max-width: 280px;
+    width: 180px;
+  }
+}
+
+.poster-frame {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: $radius-lg;
+  background: $bg-secondary;
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px $border;
   }
 }
 
 .poster {
   width: 100%;
-  aspect-ratio: 2/3;
+  height: 100%;
   object-fit: cover;
-  outline: 1px solid $border-muted;
-  outline-offset: -1px;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
 }
 
 .poster-empty {
-  @include label;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: $bg-secondary;
+  display: grid;
+  place-items: center;
+  height: 100%;
   color: $text-muted;
 }
 
-.favorite-btn {
-  @include button-outline;
-  width: 100%;
-  margin-top: 16px;
+.info-col {
+  padding-top: 8px;
 
-  &.active {
-    background: $accent;
-    border-color: $accent;
-    color: $bg-primary;
+  @include screenSize768 {
+    padding-top: 0;
   }
 }
 
-.kicker {
-  @include label;
-  color: $accent;
-  margin-bottom: 14px;
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: $font-size-md;
+  color: $text-secondary;
+  font-variant-numeric: tabular-nums;
+
+  span + span::before {
+    content: '·';
+    margin: 0 8px;
+    color: $text-muted;
+  }
 }
 
 .title {
-  font-family: $font-display;
-  font-size: clamp(40px, 6.5vw, 80px);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  font-variation-settings: 'opsz' 144;
-  margin-bottom: 18px;
+  margin-top: 8px;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 .tagline {
-  font-family: $font-display;
-  font-style: italic;
-  font-size: $font-size-xl;
+  margin-top: 12px;
+  font-size: $font-size-lg;
   color: $text-secondary;
-  margin-bottom: 36px;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.save-btn {
+  @include button-primary;
+  height: 44px;
+  padding: 0 18px;
+
+  &.active {
+    background: $bg-elevated;
+    border-color: $border-strong;
+    color: $text-primary;
+
+    svg {
+      color: $accent;
+    }
+
+    &:hover {
+      background: $bg-hover;
+    }
+  }
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+
+  svg {
+    color: $accent;
+  }
+
+  strong {
+    font-size: $font-size-xl;
+    font-weight: 600;
+  }
+
+  span {
+    font-size: $font-size-md;
+    color: $text-muted;
+  }
+}
+
+.block {
+  margin-top: 48px;
+  max-width: 68ch;
+
+  @include screenSize480 {
+    margin-top: 36px;
+  }
+}
+
+.block-title {
+  margin-bottom: 12px;
+  font-size: $font-size-md;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.overview {
+  font-size: 17px;
+  line-height: 1.65;
+  color: $text-secondary;
+  text-wrap: pretty;
 }
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: start;
-  gap: 0;
-  margin: 0 0 28px;
-  border-top: 1px solid $border-muted;
-  border-bottom: 1px solid $border-muted;
-
-  @include screenSize480 {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid $border;
 
   > div {
-    padding: 14px 32px 14px 0;
-    margin-right: 32px;
-    border-right: 1px solid $border;
-
-    &:last-child {
-      border-right: none;
-      margin-right: 0;
-    }
-
-    @include screenSize480 {
-      margin-right: 0;
-      padding-right: 12px;
-      border-right: none;
-    }
+    padding: 14px 0;
+    border-bottom: 1px solid $border;
   }
 
   dt {
-    @include label;
+    font-size: $font-size-sm;
     color: $text-muted;
-    margin-bottom: 4px;
   }
 
   dd {
-    margin: 0;
-    font-family: $font-mono;
+    margin-top: 2px;
     font-size: $font-size-md;
     color: $text-primary;
   }
 
-  .big {
-    font-family: $font-display;
-    font-size: 24px;
-    line-height: 1;
-  }
-}
-
-.genres {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  padding: 0;
-  margin: 0 0 32px;
-
-  li {
-    @include label;
-    padding: 5px 10px;
-    border: 1px solid $border-muted;
-    color: $text-secondary;
-  }
-}
-
-.overview {
-  max-width: 62ch;
-  font-size: 19px;
-  line-height: 1.65;
-  color: $text-primary;
-  font-weight: 300;
-
-  &::first-letter {
-    float: left;
-    font-size: 3.4em;
-    line-height: 0.85;
-    padding: 6px 10px 0 0;
-    font-weight: 500;
-    color: $accent;
-  }
-
   @include screenSize480 {
-    font-size: 17px;
+    grid-template-columns: 1fr;
   }
 }
 
-.status {
-  font-family: $font-display;
-  font-style: italic;
-  font-size: $font-size-xl;
-  color: $text-secondary;
-  padding: 48px 0;
+.error {
+  max-width: 560px;
+  padding: 24px;
+  border: 1px solid rgba($error, 0.25);
+  border-radius: $radius-lg;
+  background: rgba($error, 0.06);
+}
 
-  &.error {
-    color: $error;
+.error-title {
+  font-weight: 500;
+}
+
+.error-text {
+  margin-top: 2px;
+  font-size: $font-size-md;
+  color: $text-secondary;
+}
+
+// loading skeleton
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
   }
+}
+
+.sk {
+  border-radius: $radius-sm;
+  background: $bg-elevated;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.sk-poster {
+  aspect-ratio: 2 / 3;
+  border-radius: $radius-lg;
+
+  @include screenSize768 {
+    width: 180px;
+  }
+}
+
+.sk-title {
+  height: 44px;
+  width: 70%;
+  margin: 14px 0 16px;
+}
+
+.sk-line {
+  height: 14px;
+  margin-top: 10px;
 }
 </style>

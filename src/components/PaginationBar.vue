@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import AppIcon from './AppIcon.vue'
+
 const props = defineProps<{
   currentPage: number
   totalPages: number
@@ -8,67 +11,67 @@ const emit = defineEmits<{
   (e: 'page-change', page: number): void
 }>()
 
-function getPages(): (number | '...')[] {
-  const total = Math.min(props.totalPages, 500)
+// TMDB never serves past page 500
+const lastPage = computed(() => Math.min(props.totalPages, 500))
+
+const pages = computed<(number | '...')[]>(() => {
+  const total = lastPage.value
   const current = props.currentPage
-  const pages: (number | '...')[] = []
 
   if (total <= 7) {
     return Array.from({ length: total }, (_, i) => i + 1)
   }
 
-  pages.push(1)
-
-  if (current > 3) {
-    pages.push('...')
-  }
+  const result: (number | '...')[] = [1]
+  if (current > 3) result.push('...')
 
   const start = Math.max(2, current - 1)
   const end = Math.min(total - 1, current + 1)
+  for (let i = start; i <= end; i++) result.push(i)
 
-  for (let i = start; i <= end; i++) {
-    pages.push(i)
-  }
-
-  if (current < total - 2) {
-    pages.push('...')
-  }
-
-  pages.push(total)
-
-  return pages
-}
+  if (current < total - 2) result.push('...')
+  result.push(total)
+  return result
+})
 </script>
 
 <template>
-  <nav class="pagination" v-if="totalPages > 1" aria-label="Pagination">
+  <nav v-if="lastPage > 1" class="pagination" aria-label="Pagination">
     <button
-      class="page-btn arrow"
+      type="button"
+      class="step"
       :disabled="currentPage === 1"
       @click="emit('page-change', currentPage - 1)"
     >
-      ← Prev
+      <AppIcon name="chevron-left" />
+      <span>Previous</span>
     </button>
-    <div class="pages">
-      <template v-for="(page, i) in getPages()" :key="`${page}-${i}`">
-        <span v-if="page === '...'" class="ellipsis">…</span>
+
+    <ol class="pages">
+      <li v-for="(page, i) in pages" :key="`${page}-${i}`">
+        <span v-if="page === '...'" class="ellipsis" aria-hidden="true">…</span>
         <button
           v-else
-          class="page-btn"
+          type="button"
+          class="page"
           :class="{ active: page === currentPage }"
           :aria-current="page === currentPage ? 'page' : undefined"
+          :aria-label="`Page ${page}`"
           @click="emit('page-change', page)"
         >
-          {{ String(page).padStart(2, '0') }}
+          {{ page }}
         </button>
-      </template>
-    </div>
+      </li>
+    </ol>
+
     <button
-      class="page-btn arrow"
-      :disabled="currentPage === Math.min(totalPages, 500)"
+      type="button"
+      class="step"
+      :disabled="currentPage === lastPage"
       @click="emit('page-change', currentPage + 1)"
     >
-      Next →
+      <span>Next</span>
+      <AppIcon name="chevron-right" />
     </button>
   </nav>
 </template>
@@ -76,68 +79,63 @@ function getPages(): (number | '...')[] {
 <style scoped lang="scss">
 .pagination {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  margin-top: 56px;
-  padding-top: 20px;
-  border-top: 1px solid $border-muted;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid $border;
+}
+
+.step {
+  @include button-ghost;
+  padding: 0 12px;
 
   @include screenSize480 {
-    flex-wrap: wrap;
-    justify-content: center;
+    width: 40px;
+    padding: 0;
+
+    span {
+      @include visually-hidden;
+    }
   }
 }
 
 .pages {
   display: flex;
   align-items: center;
-  gap: 4px;
-
-  @include screenSize480 {
-    order: -1;
-    width: 100%;
-    justify-content: center;
-  }
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.page-btn {
-  @include label;
-  min-width: 34px;
-  padding: 8px 6px;
-  border: none;
-  border-bottom: 1px solid transparent;
-  background: none;
-  color: $text-secondary;
-  cursor: pointer;
-  transition:
-    color 0.15s,
-    border-color 0.15s;
+.page {
+  @include button-ghost;
+  min-width: 40px;
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
 
-  &:hover:not(:disabled) {
-    color: $text-primary;
+  @include screenSize480 {
+    min-width: 34px;
+    padding: 0 4px;
   }
 
   &.active {
-    color: $accent;
-    border-bottom-color: $accent;
-  }
-
-  &:disabled {
-    color: $text-muted;
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  &.arrow {
-    padding: 8px 0;
+    background: $bg-elevated;
+    color: $text-primary;
+    box-shadow: inset 0 0 0 1px $border-strong;
   }
 }
 
 .ellipsis {
-  @include label;
+  display: inline-block;
+  width: 28px;
+  text-align: center;
   color: $text-muted;
-  padding: 0 4px;
-  user-select: none;
+
+  @include screenSize480 {
+    width: 18px;
+  }
 }
 </style>

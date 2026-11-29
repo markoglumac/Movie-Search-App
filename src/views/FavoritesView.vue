@@ -1,23 +1,28 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import { useFavoritesStore } from '@/stores/favorites'
 import MovieGrid from '@/components/MovieGrid.vue'
-import { useRouter } from 'vue-router'
+import AppIcon from '@/components/AppIcon.vue'
 
 const favoritesStore = useFavoritesStore()
-const router = useRouter()
 </script>
 
 <template>
   <main class="favorites-page">
     <header class="page-head">
-      <p class="kicker">Your list · {{ favoritesStore.count }} saved</p>
       <h1 class="page-title">Favorites</h1>
+      <p v-if="favoritesStore.count" class="page-meta">
+        {{ favoritesStore.count }} {{ favoritesStore.count === 1 ? 'movie' : 'movies' }}
+      </p>
     </header>
 
     <div v-if="favoritesStore.count === 0" class="empty">
-      <p>Nothing saved yet.</p>
-      <p class="hint">Tap the bookmark on any poster to keep it here.</p>
-      <button class="browse-btn" @click="router.push('/')">Browse movies →</button>
+      <div class="empty-icon">
+        <AppIcon name="bookmark" :size="20" />
+      </div>
+      <p class="empty-title">No favorites yet</p>
+      <p class="empty-text">Save movies with the bookmark button and they’ll show up here.</p>
+      <RouterLink to="/" class="browse-btn">Browse movies</RouterLink>
     </div>
 
     <MovieGrid v-else :movies="favoritesStore.favorites" />
@@ -30,51 +35,68 @@ const router = useRouter()
 }
 
 .page-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
   padding-top: 64px;
-  padding-bottom: 40px;
+  padding-bottom: 32px;
 
-  @include screenSize480 {
+  @include screenSize768 {
     padding-top: 40px;
-    padding-bottom: 28px;
+    padding-bottom: 24px;
   }
-}
-
-.kicker {
-  @include label;
-  color: $accent;
-  margin-bottom: 12px;
 }
 
 .page-title {
-  font-family: $font-display;
-  font-size: clamp(44px, 7vw, 88px);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  font-variation-settings: 'opsz' 144;
-  padding-bottom: 20px;
-  border-bottom: 1px solid $border-muted;
+  font-size: $font-size-3xl;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+
+  @include screenSize480 {
+    font-size: 32px;
+  }
+}
+
+.page-meta {
+  font-size: $font-size-md;
+  color: $text-muted;
 }
 
 .empty {
-  padding: 24px 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72px 24px;
+  border: 1px dashed $border-strong;
+  border-radius: $radius-lg;
+  text-align: center;
+}
 
-  p {
-    font-family: $font-display;
-    font-style: italic;
-    font-size: $font-size-2xl;
-    color: $text-primary;
-  }
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border-radius: $radius-full;
+  background: $bg-elevated;
+  color: $text-secondary;
+}
 
-  .hint {
-    font-style: normal;
-    font-size: $font-size-lg;
-    color: $text-secondary;
-    margin: 8px 0 28px;
-  }
+.empty-title {
+  font-weight: 500;
+}
+
+.empty-text {
+  max-width: 36ch;
+  margin-top: 4px;
+  font-size: $font-size-md;
+  color: $text-secondary;
 }
 
 .browse-btn {
-  @include button-solid;
+  @include button-primary;
+  margin-top: 24px;
 }
 </style>

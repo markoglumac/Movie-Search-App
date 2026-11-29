@@ -1,17 +1,22 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 
 const router = useRouter()
+
+function goBack() {
+  if (window.history.state?.back) router.back()
+  else router.push('/')
+}
 </script>
 
 <template>
   <main class="not-found">
-    <p class="kicker">Error 404</p>
-    <h1 class="code">Reel<br /><em>missing.</em></h1>
-    <p class="subtitle">This page was cut in the edit, or it never made it to the final print.</p>
+    <p class="code">404</p>
+    <h1 class="title">Page not found</h1>
+    <p class="text">The page you’re looking for doesn’t exist or has been moved.</p>
     <div class="actions">
-      <button class="btn-primary" @click="router.push('/')">Go home</button>
-      <button class="btn-secondary" @click="router.back()">← Go back</button>
+      <RouterLink to="/" class="btn-primary">Go to Discover</RouterLink>
+      <button type="button" class="btn-secondary" @click="goBack">Go back</button>
     </div>
   </main>
 </template>
@@ -19,52 +24,50 @@ const router = useRouter()
 <style scoped lang="scss">
 .not-found {
   @include container;
-  min-height: 70vh;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
+  min-height: 60vh;
   padding-top: 64px;
   padding-bottom: 64px;
-}
-
-.kicker {
-  @include label;
-  color: $accent;
-  margin-bottom: 20px;
+  text-align: center;
 }
 
 .code {
-  font-family: $font-display;
-  font-size: clamp(64px, 13vw, 160px);
-  font-weight: 300;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  font-variation-settings: 'opsz' 144;
-  margin-bottom: 32px;
-
-  em {
-    color: $accent;
-  }
+  font-size: $font-size-md;
+  font-weight: 500;
+  color: $text-muted;
+  font-variant-numeric: tabular-nums;
 }
 
-.subtitle {
-  max-width: 44ch;
-  font-size: $font-size-xl;
+.title {
+  margin-top: 8px;
+  font-size: $font-size-3xl;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  max-width: 40ch;
+  margin-top: 12px;
   color: $text-secondary;
-  margin-bottom: 40px;
 }
 
 .actions {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
 }
 
 .btn-primary {
-  @include button-solid;
+  @include button-primary;
 }
 
 .btn-secondary {
-  @include button-outline;
+  @include button-secondary;
 }
 </style>

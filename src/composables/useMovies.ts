@@ -12,6 +12,7 @@ export function useMovies() {
   const isSearching = ref(false)
   const currentPage = ref(1)
   const totalPages = ref(1)
+  const totalResults = ref(0)
 
   function handleError(e: unknown, fallback: string): void {
     if (e instanceof NetworkError) {
@@ -33,10 +34,9 @@ export function useMovies() {
     error.value = null
     try {
       const data = await getTrending(page)
-      console.log('total_pages:', data.total_pages, 'total_results:', data.total_results)
-
       movies.value = data.results
       totalPages.value = data.total_pages
+      totalResults.value = data.total_results
       currentPage.value = page
     } catch (e) {
       handleError(e, 'Failed to load trending movies.')
@@ -52,6 +52,7 @@ export function useMovies() {
       const data = await searchMovies(q, page)
       movies.value = data.results
       totalPages.value = data.total_pages
+      totalResults.value = data.total_results
       currentPage.value = page
     } catch (e) {
       handleError(e, 'Search failed. Please try again.')
@@ -87,5 +88,15 @@ export function useMovies() {
     fetchTrending(1)
   })
 
-  return { query, movies, isLoading, error, isSearching, currentPage, totalPages, onPageChange }
+  return {
+    query,
+    movies,
+    isLoading,
+    error,
+    isSearching,
+    currentPage,
+    totalPages,
+    totalResults,
+    onPageChange,
+  }
 }
